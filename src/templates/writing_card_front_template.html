@@ -1,0 +1,234 @@
+<div class="card writing-card">
+
+    <div class="target-text" id="writing-target-text">{{TargetText}}</div>
+    <div class="source-text">{{SourceText}}</div>
+
+    <div class="writing-inputs" id="writing-inputs"></div>
+
+    <div class="writing-actions">
+        <button type="button" class="writing-check-button" id="writing-check-button">Check</button>
+    </div>
+    <div class="writing-legend" id="writing-legend" style="display: none;">
+        <span class="writing-tile correct">a</span> right letter, right place
+        <span class="writing-tile accent">a</span> wrong accent
+        <span class="writing-tile present">a</span> in the word, wrong place
+        <span class="writing-tile absent">a</span> not in the word
+    </div>
+
+    <h3>Writing Practice</h3>
+</div>
+
+<script>
+(function () {
+    const NUM_BLANKS = 2;
+    // A word is auto-checkable if it is only letters, digits, apostrophes and hyphens.
+    // Anything else falls back to self-check (reveal and compare by eye).
+    const AUTO_CHECKABLE = /^[\p{L}\p{M}\p{N}'’\-]+$/u;
+    const PUNCT_EDGES = /^([\p{P}\p{S}]*)(.*?)([\p{P}\p{S}]*)$/u;
+    const IS_WORDLIKE = /\p{L}/u;
+    // Scripts written without spaces between words: blank characters instead of words
+    const UNSPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+
+    function escapeHtml(s) {
+        return s.replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+    }
+
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function normalise(s) {
+        return s.normalize('NFC').trim().toLocaleLowerCase().replace(/’/g, "'");
+    }
+
+    function stripAccents(ch) {
+        return ch.normalize('NFD').replace(/\p{M}/gu, '');
+    }
+
+    // Wordle-style scoring. Returns one status per typed letter:
+    // correct | accent | present | absent
+    function scoreGuess(guess, answer) {
+        const g = Array.from(normalise(guess));
+        const a = Array.from(normalise(answer));
+        const result = new Array(g.length).fill('absent');
+        const remaining = {};
+
+        // Pass 1: exact position matches (and accent-only mismatches in place)
+        for (let i = 0; i < g.length; i++) {
+            if (i < a.length && g[i] === a[i]) {
+                result[i] = 'correct';
+            } else if (i < a.length && stripAccents(g[i]) === stripAccents(a[i])) {
+                result[i] = 'accent';
+            }
+        }
+        // Count answer letters not consumed by pass 1
+        for (let i = 0; i < a.length; i++) {
+            if (!(i < g.length && (result[i] === 'correct' || result[i] === 'accent'))) {
+                remaining[a[i]] = (remaining[a[i]] || 0) + 1;
+            }
+        }
+        // Pass 2: letters present elsewhere
+        for (let i = 0; i < g.length; i++) {
+            if (result[i] !== 'absent') continue;
+            if (remaining[g[i]] > 0) {
+                result[i] = 'present';
+                remaining[g[i]]--;
+            }
+        }
+        return { letters: g, statuses: result, answerLength: a.length };
+    }
+
+    function buildBlanks(container) {
+        const text = container.textContent.trim();
+        if (!text) return [];
+
+        const answers = [];
+        const useWords = /\s/.test(text) || !UNSPACED_SCRIPT.test(text);
+
+        if (useWords) {
+            const tokens = text.split(/\s+/);
+            const parts = tokens.map(t => {
+                const m = t.match(PUNCT_EDGES);
+                return { pre: m[1], core: m[2], post: m[3] };
+            });
+            let candidates = parts
+                .map((p, i) => i)
+                .filter(i => IS_WORDLIKE.test(parts[i].core));
+            // Prefer words longer than one letter when there are enough of them
+            const longer = candidates.filter(i => Array.from(parts[i].core).length > 1);
+            if (longer.length >= NUM_BLANKS) candidates = longer;
+
+            const chosen = shuffle(candidates.slice()).slice(0, NUM_BLANKS).sort((x, y) => x - y);
+
+            const html = parts.map((p, i) => {
+                const idx = chosen.indexOf(i);
+                if (idx === -1) return escapeHtml(p.pre + p.core + p.post);
+                answers.push(p.core);
+                return escapeHtml(p.pre) + blankHtml(p.core, idx) + escapeHtml(p.post);
+            }).join(' ');
+            container.innerHTML = html;
+        } else {
+            // Non-spaced scripts: blank out individual characters
+            const chars = Array.from(text);
+            const candidates = chars.map((c, i) => i).filter(i => IS_WORDLIKE.test(chars[i]));
+            const chosen = shuffle(candidates).slice(0, NUM_BLANKS).sort((x, y) => x - y);
+
+            const html = chars.map((c, i) => {
+                const idx = chosen.indexOf(i);
+                if (idx === -1) return escapeHtml(c);
+                answers.push(c);
+                return blankHtml(c, idx);
+            }).join('');
+            container.innerHTML = html;
+        }
+        return answers;
+    }
+
+    function blankHtml(word, idx) {
+        return `<button type="button" class="hide-button writing-blank" data-blank="${idx}" ` +
+               `onclick="this.classList.toggle('revealed')">${escapeHtml(word)}` +
+               `<sup class="writing-blank-number">${idx + 1}</sup></button>`;
+    }
+
+    function buildInputs(inputsEl, answers) {
+        inputsEl.innerHTML = answers.map((ans, i) => `
+            <div class="writing-input-row">
+                <label class="writing-input-label" for="writing-input-${i}">${i + 1}</label>
+                <input type="text" class="writing-input" id="writing-input-${i}"
+                       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                       placeholder="${Array.from(ans).length} letters">
+                <div class="writing-feedback" id="writing-feedback-${i}"></div>
+            </div>`).join('');
+    }
+
+    function revealBlank(i) {
+        const btn = document.querySelector(`.writing-blank[data-blank="${i}"]`);
+        if (btn) btn.classList.add('revealed');
+    }
+
+    function checkAnswers(answers) {
+        let anyAuto = false;
+        answers.forEach((answer, i) => {
+            const input = document.getElementById(`writing-input-${i}`);
+            const feedback = document.getElementById(`writing-feedback-${i}`);
+            if (!input || !feedback) return;
+            const guess = input.value;
+            input.classList.remove('is-correct', 'is-wrong');
+
+            if (!AUTO_CHECKABLE.test(answer)) {
+                // Not trivially checkable - reveal and let the learner judge
+                revealBlank(i);
+                feedback.innerHTML = '<div class="writing-self-check">Compare with the revealed word yourself</div>';
+                return;
+            }
+            anyAuto = true;
+
+            if (!guess.trim()) {
+                feedback.innerHTML = '';
+                return;
+            }
+
+            const { letters, statuses, answerLength } = scoreGuess(guess, answer);
+            const allCorrect = letters.length === answerLength && statuses.every(s => s === 'correct');
+
+            let html = '<div class="writing-tiles">' + letters.map((ch, j) =>
+                `<span class="writing-tile ${statuses[j]}">${escapeHtml(ch)}</span>`).join('') + '</div>';
+            if (allCorrect) {
+                input.classList.add('is-correct');
+                revealBlank(i);
+                html += '<div class="writing-result correct">✓ Correct</div>';
+            } else {
+                input.classList.add('is-wrong');
+                if (letters.length !== answerLength) {
+                    html += `<div class="writing-result">You typed ${letters.length} letters, the word has ${answerLength}</div>`;
+                }
+            }
+            feedback.innerHTML = html;
+        });
+        const legend = document.getElementById('writing-legend');
+        if (legend) legend.style.display = anyAuto ? 'block' : 'none';
+    }
+
+    function init() {
+        const container = document.getElementById('writing-target-text');
+        const inputsEl = document.getElementById('writing-inputs');
+        const checkBtn = document.getElementById('writing-check-button');
+        if (!container || !inputsEl || !checkBtn) return;
+
+        const answers = buildBlanks(container);
+        if (answers.length === 0) {
+            checkBtn.style.display = 'none';
+            return;
+        }
+        buildInputs(inputsEl, answers);
+        checkBtn.onclick = () => checkAnswers(answers);
+
+        inputsEl.querySelectorAll('.writing-input').forEach((input, i, all) => {
+            input.addEventListener('keydown', e => {
+                // Keep keystrokes in the text box (stop Anki shortcuts from firing)
+                e.stopPropagation();
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkAnswers(answers);
+                    if (i + 1 < all.length) all[i + 1].focus();
+                }
+            });
+        });
+
+        const first = document.getElementById('writing-input-0');
+        if (first) first.focus({ preventScroll: true });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>

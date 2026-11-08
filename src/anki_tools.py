@@ -53,10 +53,11 @@ def get_anki_model(
 ) -> genanki.Model:
     """Get the Anki model (note type) for language learning flashcards.
 
-    This model supports three card types:
+    This model supports four card types:
     1. Listening Card: Hear audio, guess the meaning
     2. Reading Card: Read text, understand meaning
-    3. Speaking Card: See English, speak target language
+    3. Writing Card: Read text with two words blanked out, type the missing words
+    4. Speaking Card: See English, speak target language
 
     Args:
         model_id: Unique model ID (default: 1607392313)
@@ -88,6 +89,11 @@ def get_anki_model(
             {
                 "name": "Reading Card",
                 "qfmt": load_template("reading_card_front_template.html"),
+                "afmt": load_template("card_back_template.html"),
+            },
+            {
+                "name": "Writing Card",
+                "qfmt": load_template("writing_card_front_template.html"),
                 "afmt": load_template("card_back_template.html"),
             },
             {

@@ -127,6 +127,15 @@ def test_get_anki_model():
     assert "Listening Card" in template_names
     assert "Reading Card" in template_names
     assert "Speaking Card" in template_names
+    assert "Writing Card" in template_names
+
+    # Writing sits between Reading and Speaking
+    assert template_names == [
+        "Listening Card",
+        "Reading Card",
+        "Writing Card",
+        "Speaking Card",
+    ]
 
 
 def test_get_sort_field():
