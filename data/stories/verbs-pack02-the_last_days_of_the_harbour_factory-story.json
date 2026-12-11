@@ -1,0 +1,110 @@
+{
+  "part_1": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Did you hear? They are demolishing the old factory near the harbour."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Really? I used to walk past there every morning on my way to the caf\u00e9."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I know. The sun rose over the mountains this morning, and I could already see the dust from the demolition."
+      },
+      {
+        "speaker": "Sam",
+        "text": "That factory has so much history. My grandfather used to work there, years ago."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Did he ever tell you stories about it?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Many stories, actually. He said the workers would toil all day, then relax by the water with a cup of tea."
+      },
+      {
+        "speaker": "Alex",
+        "text": "It's strange to think a place with so much memory will just disappear."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let's walk down there before it's completely gone. I want to see it one more time."
+      }
+    ]
+  },
+  "part_2": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Look, the gate is still standing. He turned the key, but it won't open the old lock anymore."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Wait, do you hear that? Someone is screaming near the street!"
+      },
+      {
+        "speaker": "Alex",
+        "text": "The police arrest the man in the street. Look, he's a suspect in something."
+      },
+      {
+        "speaker": "Sam",
+        "text": "What happened? My memory failed me completely, I can't remember if we saw him before."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I think he tried to break into the factory before the demolition crew arrived."
+      },
+      {
+        "speaker": "Sam",
+        "text": "That's strange. The street was so quiet this morning, just gulls by the harbour and the wind."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Maybe he wanted something from inside. An old safe, or some papers."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Whatever it was, I suffer just thinking about it. Let's get away from here before more police arrive."
+      }
+    ]
+  },
+  "part_3": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Let's go sit by the lake instead. I need some silence after all that."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Good idea. My head is starting to hurt, I think a headache is coming."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Here, drink some water. The temperature is rising today, it's quite warm."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Thanks. You know, I promise I'll ask my grandfather more about the factory before it's gone forever."
+      },
+      {
+        "speaker": "Alex",
+        "text": "That's a good idea. His stories are part of this town's history."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Maybe next spring, when the factory is finally gone, we can plant a tree there instead."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I'd like that. A new branch of green, where the old factory used to stand."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Exactly. Something that will grow for many years to come."
+      }
+    ]
+  }
+}

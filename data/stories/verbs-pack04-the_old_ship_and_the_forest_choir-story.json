@@ -1,0 +1,110 @@
+{
+  "part_1": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Did you hear about the old ship? It sank off the coast many years ago."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Yes! I read about it in the newspaper this morning. Some researchers found it last spring."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I always wanted to see it. Can we go this week?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "I think so. We could take the boat on Thursday if the weather is good."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Perfect. I rarely get a chance to do something like this."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Me too. Our team rarely wins away games, so a trip to the coast will be nice."
+      },
+      {
+        "speaker": "Alex",
+        "text": "True! Let's pay the fee for the boat tour together."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Good idea. I'll bring my camera and a warm sweater. The evening air can be cold near the water."
+      }
+    ]
+  },
+  "part_2": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Look, Sam! There's a guard near the old pier. He won't let anyone get close to the ship."
+      },
+      {
+        "speaker": "Sam",
+        "text": "We sneaked past the guard last time, remember? Maybe we can do it again."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I don't know. It feels risky. What if we get caught?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let's just ask him first. Maybe there's a new rule about visiting the ship."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Good idea. He might have a key to the old gate."
+      },
+      {
+        "speaker": "Sam",
+        "text": "The ice cracks in the spring, so the path might not be safe anyway."
+      },
+      {
+        "speaker": "Alex",
+        "text": "That's true. I don't want to fall into the water."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let's find another way. Maybe we can walk along the wall by the old barn instead."
+      }
+    ]
+  },
+  "part_3": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "The guard was actually very kind. He let us in after we explained we were researchers."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I'm glad we didn't sneak past him this time. That would have been a problem."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Look at the old ship! It's amazing how it still sits here after all these years."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I can imagine the sailors singing a lullaby on deck at night, long ago."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Maybe we'll find some old photos or letters inside."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let's take some pictures for the newspaper article we're writing."
+      },
+      {
+        "speaker": "Alex",
+        "text": "This was a great day. I'm glad we found the solution together."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Me too. Next Friday, let's come back and explore the forest nearby."
+      }
+    ]
+  }
+}

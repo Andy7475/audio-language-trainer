@@ -1,0 +1,122 @@
+{
+  "part_1": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "We finally made it! I love this lake house in December."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Me too. We enjoy the silence here. No meetings, no phones."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Just cold air and hot coffee. Did you bring the chocolate cake?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Of course. It's in the box by the window."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Perfect. Let's take the boat out before dinner. The water looks calm tonight."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Good idea. I already tied it to the bridge this morning."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Great, let's go before it gets dark. I want to see the birds on the lake."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I saw a hunter near the slope earlier. He said the ice hasn't formed yet this year."
+      },
+      {
+        "speaker": "Alex",
+        "text": "That's strange for December. Usually the lake starts to freeze by now."
+      }
+    ]
+  },
+  "part_2": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Sam! Wake up! Come look at this!"
+      },
+      {
+        "speaker": "Sam",
+        "text": "What is it? It's still night. Why are you up?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "The boat! It's gone! The boat floated away during the night."
+      },
+      {
+        "speaker": "Sam",
+        "text": "What? I tied it so carefully! Did the rope break?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I think so. Look, half of it is still here on the bridge."
+      },
+      {
+        "speaker": "Sam",
+        "text": "This is bad. We have broken the silence of this peaceful morning."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Should we call someone? Maybe the council has a boat we can borrow?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Good idea. Let's get dressed first. My feet are freezing already."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Put on your shoes, and let's walk along the shore. Maybe it didn't go far."
+      }
+    ]
+  },
+  "part_3": {
+    "dialogue": [
+      {
+        "speaker": "Sam",
+        "text": "Look! There it is, stuck near those berry bushes by the shore!"
+      },
+      {
+        "speaker": "Alex",
+        "text": "You found it! Let's pull it back before it floats away again."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Got it. Should we fold up the blanket and head back for breakfast?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Yes, but first, I have some news. Remember my sister, the one who works at the office?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "The one who was always so busy? What about her?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "She called yesterday. She has become a manager! They gave her the promotion last Friday."
+      },
+      {
+        "speaker": "Sam",
+        "text": "That's wonderful! We should celebrate. Maybe invite her here this summer?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "She'd love that. Though she already postponed the meeting to Monday just to call me."
+      },
+      {
+        "speaker": "Sam",
+        "text": "She sounds like she deserves a break. Now, let's get this boat properly tied up this time!"
+      }
+    ]
+  }
+}

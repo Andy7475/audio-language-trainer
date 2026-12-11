@@ -95,7 +95,7 @@ def generate_story(
     num_phrases: int = 5,
     learner_level: str = "beginner",
     story_length: str = "30 seconds",
-) -> Tuple[str, Dict]:
+) -> Tuple[str, str, Dict]:
     """Generate an English dialogue-based story for language learning.
 
     Stories are ALWAYS generated in English. Translation happens separately.
@@ -106,7 +106,7 @@ def generate_story(
         max_tokens: Maximum tokens for response
 
     Returns:
-        Tuple of (story_name, story_dialogue)
+        Tuple of (story_name, summary, story_dialogue)
         where story_dialogue has keys for each story part containing dialogue
 
     Raises:

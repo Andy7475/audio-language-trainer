@@ -1,0 +1,94 @@
+{
+  "part_1": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Sam! I haven't seen you in years. You still work here at the harbour?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Yes, I ran a caf\u00e9 for ten years right on this street. The sun is shining over the lake today, isn't it beautiful?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "It really is. I remember when this was just a small shop with one table."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Those were simple days. No headaches about prices or suppliers. Now prices rise every year, and it's hard to keep the caf\u00e9 running."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I can imagine. Running a business must be a lot of work."
+      },
+      {
+        "speaker": "Sam",
+        "text": "It is. But I love watching the boats come in every morning, and hearing the gulls outside the window."
+      }
+    ]
+  },
+  "part_2": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Sam, you look tired. Is something wrong?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Honestly, Alex, he has suffered in silence for months. My landlord wants to demolish the old building and build something new."
+      },
+      {
+        "speaker": "Alex",
+        "text": "What? They can't just tear down your caf\u00e9! Have you talked to the police or the court about this?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "I've tried. But the landlord has friends in the right places. I feel like I'm toiling for nothing."
+      },
+      {
+        "speaker": "Alex",
+        "text": "That's terrible. Did he give you a reason, or does he just want more money?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "He says the building is old and could fail inspection soon. The temperature has risen again this year, and he says the walls can't take the heat."
+      },
+      {
+        "speaker": "Alex",
+        "text": "That sounds like an excuse. Don't let him take your caf\u00e9 without a fight."
+      }
+    ]
+  },
+  "part_3": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Sam, I spoke to a friend who works at the court. She says you have a strong case against the landlord."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Really? That gives me hope. I was worried they would arrest me if I refused to leave."
+      },
+      {
+        "speaker": "Alex",
+        "text": "No, don't worry about that. You have the right to stay if the building passes inspection."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Thank you, Alex. I promise I won't give up without trying everything first."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Good. Look, the sun is shining over the lake again. Maybe that's a sign things will turn out fine."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Maybe. Let's have a coffee and watch the boats for a while. It's been too long since we just sat here together."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I'd like that. Some things never change, and I'm glad this caf\u00e9 is one of them."
+      }
+    ]
+  }
+}

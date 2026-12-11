@@ -1,0 +1,114 @@
+{
+  "part_1": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Sam, are you ready to go? The exhibition opens in an hour."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Almost. I want to bring the painting I made for you."
+      },
+      {
+        "speaker": "Alex",
+        "text": "You made a painting for me? I didn't know that!"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Yes, I finished it yesterday. I think you will like it."
+      },
+      {
+        "speaker": "Alex",
+        "text": "That's so kind of you. Let's go, I don't want to be late."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Did you park the car near the library?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Yes, right by the gate. There's a small queue already forming."
+      },
+      {
+        "speaker": "Sam",
+        "text": "A queue? On a Tuesday? I thought it would be quiet today."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I guess everyone wants to see the new paintings this week."
+      }
+    ]
+  },
+  "part_2": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Look at this one, Sam. It's a painting of a moose standing in the mist."
+      },
+      {
+        "speaker": "Sam",
+        "text": "That's beautiful. But where is my painting? I had it in my bag."
+      },
+      {
+        "speaker": "Alex",
+        "text": "What? Did you leave it in the car?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "No, I remember holding it when we walked in. Maybe I put it down somewhere."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Let's go back to the entrance. Someone might have seen it."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I feel so bad. I worked on it for a whole week."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Don't worry, we will find it. Everything will be okay."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I hope so. I really wanted you to see it today."
+      }
+    ]
+  },
+  "part_3": {
+    "dialogue": [
+      {
+        "speaker": "Alex",
+        "text": "Sam, look! A woman at the front desk has it. She found it by the gate."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Oh, thank goodness! I was afraid someone broke it or threw it away."
+      },
+      {
+        "speaker": "Alex",
+        "text": "It's perfect, not a scratch on it. Can I see it properly now?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Of course. Here it is."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Sam, this is amazing. The colors, the light, everything about it is beautiful."
+      },
+      {
+        "speaker": "Sam",
+        "text": "I'm so happy you like it. Should we celebrate with some food?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Yes! Let's get pizza and wine. I think I can eat a whole pizza today."
+      },
+      {
+        "speaker": "Sam",
+        "text": "Ha! Let's go before the restaurant gets too busy."
+      }
+    ]
+  }
+}
