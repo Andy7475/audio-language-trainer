@@ -707,6 +707,12 @@ def _extract_text_vocab_dict(
             ignored_tokens.add(token_text.lower())
             continue
 
+        # If only the surface token passed (the lemmatizer produced a non-word,
+        # e.g. spaCy's 'välkomna' -> 'välkomn'), use the token as the lemma so
+        # the invalid lemma never reaches the vocab_dict.
+        if not _word_matches_bucket_in_wiktionary(lemma, bucket, language_code):
+            lemma = token_text.lower()
+
         survivors.append((token_text, lemma, bucket))
 
     lemma_counts = Counter(lemma for _, lemma, _ in survivors)

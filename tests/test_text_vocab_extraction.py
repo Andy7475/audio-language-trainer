@@ -126,9 +126,9 @@ class TestMislemmatizedTokenFallback:
         )
         assert "bränder" not in ignored
         assert "bränderna" not in ignored
-        assert (
-            "bränd" in vocab_dict["vocab"]
-        )  # still the (wrong) lemma as coverage target
+        # the invalid lemma is replaced by the surface token that passed
+        assert "bränd" not in vocab_dict["vocab"]
+        assert "bränder" in vocab_dict["vocab"]
 
 
 class TestExtractLemmasAndPosRegression:
